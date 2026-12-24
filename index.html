@@ -3971,7 +3971,194 @@
       color: #0284c7 !important;
     }
 
-</style>
+
+    /* =========================================================
+       MEDIA & VIDEO TAB (VK VIDEO + TEAM WORKS)
+       ========================================================= */
+    @media (max-width: 440px) {
+      .dock-btn svg { width: 18px; height: 18px; }
+      .dock-btn span { font-size: 9px; letter-spacing: 0; }
+      .dock-container { width: calc(100% - 16px); }
+    }
+
+    .media-featured-card {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .vk-video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 119, 255, 0.28), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.22), transparent 55%),
+        linear-gradient(135deg, #0b1324 0%, #111c33 100%);
+      border: 1px solid rgba(0, 242, 254, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .vk-video-stage:hover {
+      border-color: rgba(0, 242, 254, 0.55);
+      box-shadow: 0 12px 34px rgba(0, 119, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .vk-video-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .vk-play-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0077ff 0%, #00c6ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 8px rgba(0, 119, 255, 0.18), 0 10px 28px rgba(0, 119, 255, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .vk-video-stage:hover .vk-play-circle {
+      transform: scale(1.08);
+    }
+
+    .vk-stage-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(7, 12, 22, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .vk-stage-hint {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .vk-stage-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .media-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .vk-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0077ff 0%, #2688eb 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 119, 255, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .vk-open-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 119, 255, 0.45);
+    }
+
+    .media-works-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .media-works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .media-work-slot {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px dashed rgba(0, 242, 254, 0.28);
+      background: rgba(15, 23, 42, 0.42);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .media-slot-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.light-theme .vk-video-stage {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 119, 255, 0.16), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(2, 132, 199, 0.14), transparent 55%),
+        linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+      border-color: rgba(2, 132, 199, 0.28);
+      color: #0f172a;
+    }
+
+    body.light-theme .vk-stage-badge {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+
+    body.light-theme .vk-stage-hint { color: #0f172a; }
+    body.light-theme .vk-stage-sub { color: #475569; }
+    body.light-theme .media-work-slot {
+      background: rgba(248, 250, 252, 0.9);
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+
+  </style>
 </head>
 <body>
 
@@ -4067,9 +4254,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>Опрос</span>
         </button>
-        <button type="button" class="desktop-nav-link" onclick="goToTab(4)">
+                <button type="button" class="desktop-nav-link" onclick="goToTab(4)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <span>Звоночки</span>
+        </button>
+        <button type="button" class="desktop-nav-link" onclick="goToTab(5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          <span>Видео</span>
         </button>
       </nav>
 
@@ -5358,6 +5549,75 @@
       </div>
     </section>
 
+    <!-- SCREEN 6: VIDEO & TEAM WORKS -->
+    <section class="screen-view" id="screen-media">
+      <div class="screen-header">
+        <span class="screen-tag">Медиатека проекта</span>
+        <h2 class="screen-title">Видео и работы команды</h2>
+        <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px; line-height: 1.5;">
+          Видеоматериалы, просветительские ролики и студенческие работы участников проекта «Знай свой риск» (СурГУ).
+        </p>
+      </div>
+
+      <!-- Featured VK Video Card -->
+      <div class="bento-card media-featured-card">
+        <a class="vk-video-stage" id="vkVideoStage" href="https://vk.ru/wall339754606_835" target="_blank" rel="noopener noreferrer">
+          <div class="vk-stage-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>VK Видео • Знай свой риск</span>
+          </div>
+          <div class="vk-play-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" style="margin-left: 3px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <div class="vk-stage-hint">Видеоролик проекта «Знай свой риск»</div>
+          <div class="vk-stage-sub">Нажмите, чтобы посмотреть публикацию во ВКонтакте</div>
+        </a>
+
+        <div class="media-meta-row">
+          <div style="flex: 1; min-width: 200px;">
+            <div style="font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 4px;">
+              Семейная история здоровья — видеоматериал
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-sub); line-height: 1.45;">
+              Публикация команды проекта во ВКонтакте. После добавления кода встраивания плеер будет воспроизводиться прямо здесь.
+            </div>
+          </div>
+          <a class="vk-open-btn" href="https://vk.ru/wall339754606_835" target="_blank" rel="noopener noreferrer" onclick="tactileTap()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Смотреть во ВКонтакте</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Team Works & Upcoming Materials -->
+      <div class="screen-header" style="margin-top: 20px; margin-bottom: 12px;">
+        <span class="screen-tag">Архив участников</span>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--text);">Работы и материалы наших студентов</h3>
+      </div>
+
+      <div class="media-works-grid">
+        <div class="media-work-slot">
+          <div class="media-slot-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </div>
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 3px;">Видеоролики и интервью</div>
+            <div style="font-size: 12px; color: var(--text-sub); line-height: 1.45;">Раздел для новых образовательных видео, разборов клинических случаев и выступлений команды.</div>
+          </div>
+        </div>
+
+        <div class="media-work-slot">
+          <div class="media-slot-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 3px;">Буклеты, постеры и работы</div>
+            <div style="font-size: 12px; color: var(--text-sub); line-height: 1.45;">Здесь будем публиковать инфографику, научные тезисы и профилактические памятки участников.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <!-- GOOEY DOCK NAVIGATION -->
@@ -5392,6 +5652,10 @@
       <button class="dock-btn" onclick="goToTab(4)">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
         <span>Звоночки</span>
+      </button>
+      <button class="dock-btn" onclick="goToTab(5)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        <span>Видео</span>
       </button>
     </div>
   </nav>
@@ -5439,7 +5703,7 @@
     const dockContainer = document.getElementById('dockContainer');
     const gumPath = document.getElementById('gumPath');
     const buttons = Array.from(document.querySelectorAll('.dock-btn'));
-    const screens = ['home', 'calc', 'map', 'stats', 'risks'];
+    const screens = ['home', 'calc', 'map', 'stats', 'risks', 'media'];
 
     let currentIndex = 0;
     let targetIndex = 0;
