@@ -19,7 +19,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="author_b64.js"></script>
 
   <style>
     :root {
@@ -6299,7 +6298,7 @@
       // Create high-resolution container in DOM with positive coordinates hidden under z-index
       const container = document.createElement('div');
       container.id = 'pdf-render-container';
-      container.style.position = 'fixed';
+      container.style.position = 'absolute';
       container.style.top = '0';
       container.style.left = '0';
       container.style.width = '794px'; // standard A4 pixel width at 96 DPI
@@ -6345,7 +6344,7 @@
           <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px;">
             <tr>
               <td style="padding: 3px 0; width: 50%;"><strong>Биологический пол:</strong> <span style="color:#0284c7;font-weight:bold;">${patientData.gender}</span></td>
-              <td style="padding: 3px 0; width: 50%;"><strong>Возрастная категория:</strong> ${patientData.age}</td>
+              <td style="padding: 3px 0; width: 50%;"><strong>Возрастная категория:</strong> ${(typeof surveyUserAnswers !== 'undefined' && surveyUserAnswers[1] && surveyUserAnswers[1].text) ? surveyUserAnswers[1].text : patientData.age}</td>
             </tr>
             <tr>
               <td colspan="2" style="padding: 6px 0 2px 0; border-top: 1px dashed #cbd5e1; margin-top: 4px;">
@@ -6413,8 +6412,14 @@
       await new Promise(r => setTimeout(r, 200));
 
       try {
-        const canvas = await html2canvas(container, {
+                const canvas = await html2canvas(container, {
           scale: 2,
+          width: 794,
+          windowWidth: 794,
+          x: 0,
+          y: 0,
+          scrollX: 0,
+          scrollY: 0,
           useCORS: true,
           allowTaint: true,
           backgroundColor: '#ffffff',
