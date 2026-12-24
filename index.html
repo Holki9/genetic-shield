@@ -4158,6 +4158,29 @@
       border-color: rgba(2, 132, 199, 0.28);
     }
 
+  
+    .project-video-wrap {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(0, 242, 254, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .project-video-el {
+      width: 100%;
+      max-height: 72vh;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+    body.light-theme .project-video-wrap {
+      border-color: rgba(2, 132, 199, 0.3);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    }
+
   </style>
 </head>
 <body>
@@ -5556,23 +5579,28 @@
         <h2 class="screen-title">Видео проекта</h2>
       </div>
 
-      <!-- VK Video Card -->
       <div class="bento-card media-featured-card">
-        <a class="vk-video-stage" id="vkVideoStage" href="https://vk.ru/wall339754606_835" target="_blank" rel="noopener noreferrer">
-          <div class="vk-stage-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>VK Видео • Знай свой риск</span>
-          </div>
-          <div class="vk-play-circle">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" style="margin-left: 3px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          </div>
-          <div class="vk-stage-hint">Видеоролик проекта «Знай свой риск»</div>
-        </a>
+        <div class="project-video-wrap">
+          <video
+            id="projectVideoPlayer"
+            class="project-video-el"
+            controls
+            playsinline
+            preload="metadata"
+            poster="https://91-196-161-40.sslip.io/media/znai_risk_poster.jpg"
+          >
+            <source src="https://91-196-161-40.sslip.io/media/znai_risk.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение видео.
+          </video>
+        </div>
 
         <div class="media-meta-row">
-          <div style="flex: 1; min-width: 200px;">
+          <div style="flex: 1; min-width: 180px;">
             <div style="font-size: 15px; font-weight: 800; color: var(--text);">
               Семейная история здоровья
+            </div>
+            <div style="font-size: 12px; color: var(--text-sub); margin-top: 2px;">
+              Видеоролик проекта «Знай свой риск» • СурГУ
             </div>
           </div>
           <a class="vk-open-btn" href="https://vk.ru/wall339754606_835" target="_blank" rel="noopener noreferrer" onclick="tactileTap()">
@@ -5881,6 +5909,10 @@
       if (sc) sc.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
+      if (screenId !== 'media') {
+        const vid = document.getElementById('projectVideoPlayer');
+        if (vid && !vid.paused) vid.pause();
+      }
       if (screenId === 'map') {
         ensureMapInitialized();
       }
