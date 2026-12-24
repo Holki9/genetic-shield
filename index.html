@@ -4181,6 +4181,169 @@
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
     }
 
+  
+    /* FAMILY HEALTH CARD DOCUMENT VIEWER */
+    .karta-doc-card {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .karta-page-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+    .karta-page-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .karta-page-tab.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+    .karta-preview-box {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      cursor: zoom-in;
+    }
+    .karta-preview-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .karta-zoom-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .karta-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .karta-btn {
+      flex: 1;
+      min-width: 140px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .karta-btn:hover { transform: translateY(-1px); }
+    .karta-btn-open {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32);
+    }
+    .karta-btn-pdf {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+    }
+    .karta-btn-docx {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .karta-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(4, 9, 20, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      padding: 14px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .karta-lightbox.open { display: flex; }
+    .karta-lb-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .karta-lb-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .karta-lb-pages {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .karta-lb-pages img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    body.light-theme .karta-page-tabs {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    body.light-theme .karta-btn-docx {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
   </style>
 </head>
 <body>
@@ -8752,5 +8915,43 @@
     </div>
   </div>
 
+
+  <!-- Fullscreen viewer for Family Health Card -->
+  <div class="karta-lightbox" id="kartaLightbox" onclick="if(event.target===this) closeKartaLightbox()">
+    <div class="karta-lb-bar">
+      <span style="font-size: 13.5px; font-weight: 800;">Семейная карта здоровья (2 стр.)</span>
+      <div style="display:flex; gap:8px;">
+        <a href="semeynaya_karta_zdorovya.pdf" download="Semeynaya_Karta_Zdorovya_SurGU.pdf" class="karta-lb-close" style="background:#059669; text-decoration:none;">Скачать PDF</a>
+        <button type="button" class="karta-lb-close" onclick="closeKartaLightbox()">Закрыть ✕</button>
+      </div>
+    </div>
+    <div class="karta-lb-pages">
+      <img src="karta_page1.jpg" alt="Страница 1" />
+      <img src="karta_page2.jpg" alt="Страница 2" />
+    </div>
+  </div>
+  <script>
+    function switchKartaPage(pageNum) {
+      if (typeof tactileTap === 'function') tactileTap();
+      const img = document.getElementById('kartaPreviewImg');
+      const t1 = document.getElementById('kartaTab1');
+      const t2 = document.getElementById('kartaTab2');
+      if (img) {
+        img.src = pageNum === 2 ? 'karta_page2.jpg' : 'karta_page1.jpg';
+        img.alt = 'Семейная карта здоровья — Страница ' + pageNum;
+      }
+      if (t1) t1.classList.toggle('active', pageNum === 1);
+      if (t2) t2.classList.toggle('active', pageNum === 2);
+    }
+    function openKartaLightbox() {
+      if (typeof tactileTap === 'function') tactileTap();
+      const lb = document.getElementById('kartaLightbox');
+      if (lb) { lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeKartaLightbox() {
+      const lb = document.getElementById('kartaLightbox');
+      if (lb) { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    }
+  </script>
 </body>
 </html>
