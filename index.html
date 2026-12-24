@@ -5739,7 +5739,7 @@
     <section class="screen-view" id="screen-media">
       <div class="screen-header">
         <span class="screen-tag">Медиатека проекта</span>
-        <h2 class="screen-title">Видео проекта</h2>
+        <h2 class="screen-title">Видео и материалы</h2>
       </div>
 
       <div class="bento-card media-featured-card">
@@ -5769,6 +5769,44 @@
           <a class="vk-open-btn" href="https://vk.ru/wall339754606_835" target="_blank" rel="noopener noreferrer" onclick="tactileTap()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             <span>Смотреть во ВКонтакте</span>
+          </a>
+        </div>
+      </div>
+    
+      <!-- Family Health Card (PDF / DOCX) -->
+      <div class="bento-card karta-doc-card" id="kartaDocCard">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <div class="screen-tag" style="margin-bottom: 4px;">Практическая памятка • 2 страницы</div>
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--text); margin: 0;">Собери семейную карту здоровья</h3>
+            <p style="font-size: 12.5px; color: var(--text-sub); margin: 5px 0 0 0; line-height: 1.45;">
+              Заполняйте вместе с родными и возьмите с собой на приём к врачу. Можно посмотреть прямо здесь или скачать.
+            </p>
+          </div>
+        </div>
+
+        <div class="karta-page-tabs">
+          <button type="button" class="karta-page-tab active" id="kartaTab1" onclick="switchKartaPage(1)">Страница 1</button>
+          <button type="button" class="karta-page-tab" id="kartaTab2" onclick="switchKartaPage(2)">Страница 2</button>
+        </div>
+
+        <div class="karta-preview-box" onclick="openKartaLightbox()">
+          <img id="kartaPreviewImg" src="karta_page1.jpg" alt="Семейная карта здоровья — Страница 1" loading="lazy" />
+          <span class="karta-zoom-badge">🔍 Увеличить</span>
+        </div>
+
+        <div class="karta-actions-row">
+          <a class="karta-btn karta-btn-open" href="semeynaya_karta_zdorovya.pdf" target="_blank" rel="noopener noreferrer" onclick="tactileTap()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Открыть PDF</span>
+          </a>
+          <a class="karta-btn karta-btn-pdf" href="semeynaya_karta_zdorovya.pdf" download="Semeynaya_Karta_Zdorovya_SurGU.pdf" onclick="tactileTap()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Скачать PDF</span>
+          </a>
+          <a class="karta-btn karta-btn-docx" href="semeynaya_karta_zdorovya.docx" download="Semeynaya_Karta_Zdorovya_SurGU.docx" onclick="tactileTap()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span>Скачать Word (.docx)</span>
           </a>
         </div>
       </div>
